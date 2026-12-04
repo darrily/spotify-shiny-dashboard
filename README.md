@@ -1,31 +1,31 @@
 # 🎵 Spotify Dynamic Analytics Dashboard
 
-Interaktywny dashboard analityczny stworzony w języku **R (Shiny)**, prezentujący wielowymiarową eksplorację cech muzycznych, popularności utworów oraz strategii artystów na podstawie bazy danych Spotify.
+An interactive data analytics dashboard built with **R (Shiny)**, exploring multi-dimensional audio features, track popularity drivers, and artist stylistic consistency across the Spotify catalog.
 
 ---
 
-## 📊 Funkcjonalności i moduły (11 stron analizy)
+## 📊 Dashboard Modules (11 Analytical Views)
 
-Aplikacja została podzielona na 11 interaktywnych zakładek tematycznych:
+The application is organized into 11 interactive tabs:
 
-1. **P1: Tonacje muzyczne** – animowane zestawienie częstotliwości występowania tonacji (*Key*) oraz ich średniej popularności (filtrowane po energii i minimalnej popularności).
-2. **P2: Emocje Gatunków** – porównanie skrajnych biegunów muzycznych (najbardziej pozytywne vs najbardziej depresyjne gatunki według wskaźnika *Valence*).
-3. **P3: Pojedynek Hitów** – interaktywny symulator oparty na **regresji logistycznej (`glm`)**, obliczający prawdopodobieństwo zostania *Superhitem* (`popularity > 65`) na podstawie długości utworu, taneczności i statusu *Explicit*.
-4. **P4: Wpływ metrum** – analiza porównawcza popularności utworów w metrum standardowym (4/4) oraz niestandardowym (wykresy pudełkowe z wcięciem, rozkład metrum i histogramy).
-5. **P5: Długość Utworów** – dynamiczna animacja zestawiająca gatunki o najdłuższych i najkrótszych utworach z uwzględnieniem statusu *Explicit*.
-6. **P6: Sad Bangers** – interaktywna matryca emocji (*Plotly*) wyodrębniająca tzw. „Smutne Bangery” (wysoka taneczność przy niskiej pozytywności) oraz ranking Top 10 artystów specjalizujących się w tym nurcie.
-7. **P7: Popularność & Wulgaryzmy** – rozkład gęstości popularności utworów w podziale na utwory *Clean* oraz *Explicit*.
-8. **P8: Konkurencja** – zestawienie gatunków o największej oraz najmniejszej liczbie unikalnych wykonawców.
-9. **P9: Iluzja Gatunków** – interaktywny wykres radarowy porównujący profile cech audio dla pokrewnych nurtów muzyki elektronicznej (*EDM* vs *Electro* vs *Electronic*).
-10. **P10: Taneczność vs Akustyczność** – dynamiczny ranking gatunków o największej przewadze taneczności nad akustycznością.
-11. **P11: Style Artystów** – ranking wykonawców o największej i najmniejszej zmienności stylistycznej (odchylenie standardowe energii i tempa).
+1. **P1: Musical Keys (*Tonacje muzyczne*)** – Animated distribution of musical keys and their average popularity, dynamically filtered by track energy and minimum popularity threshold.
+2. **P2: Genre Emotions (*Emocje Gatunków*)** – Comparative ranking of the most positive vs. most melancholic music genres based on the *Valence* metric.
+3. **P3: Hit Battle (*Pojedynek Hitów*)** – Interactive simulator powered by a **logistic regression model (`glm`)** predicting the probability of a track becoming a *Superhit* (`popularity > 65`) based on duration, danceability, and explicit status.
+4. **P4: Time Signature Impact (*Wpływ metrum*)** – Statistical comparison of track popularity between standard (4/4) and non-standard time signatures using notched boxplots, bar distributions, and histograms.
+5. **P5: Track Duration (*Długość Utworów*)** – Dynamic animation highlighting genres with the longest and shortest average track durations, segmented by explicit content status.
+6. **P6: Sad Bangers** – Interactive *Plotly* emotion matrix isolating "Sad Bangers" (high danceability paired with low valence) alongside a Top 10 ranking of artists dominating this niche.
+7. **P7: Popularity & Explicit Content (*Popularność & Wulgaryzmy*)** – Kernel density estimation comparing popularity distributions between *Clean* and *Explicit* tracks across selected genres and danceability ranges.
+8. **P8: Market Competition (*Konkurencja*)** – Ranking of music genres with the highest and lowest numbers of unique artists.
+9. **P9: Genre Illusion (*Iluzja Gatunków*)** – Interactive radar chart comparing audio feature profiles across closely related electronic subgenres (*EDM* vs. *Electro* vs. *Electronic*).
+10. **P10: Danceability vs. Acousticness (*Taneczność vs Akustyczność*)** – Animated ranking of genres with the strongest dominance of danceability over acousticness.
+11. **P11: Artist Styles (*Style Artystów*)** – Ranking of artists by stylistic variability (combined standard deviation of energy and tempo), contrasting musical experimenters with consistent stylists.
 
 ---
 
-## 🛠️ Technologie i pakiety R
+## 🛠️ Tech Stack & R Packages
 
-* **Framework UI & Aplikacja:** `shiny`, `bslib` (motyw *Darkly*)
-* **Przetwarzanie danych:** `dplyr`, `purrr`, `readr`
-* **Wizualizacje statyczne i interaktywne:** `ggplot2`, `plotly`
-* **Animacje:** `gganimate`, `gifski`
-* **Modelowanie:** `stats::glm` (model dwumianowy)
+* **Web Framework & UI:** `shiny`, `bslib` (*Darkly* Bootstrap 5 theme)
+* **Data Wrangling:** `dplyr`, `purrr`, `readr`
+* **Static & Interactive Visualization:** `ggplot2`, `plotly`
+* **Animations:** `gganimate`, `gifski`
+* **Statistical Modeling:** `stats::glm` (binomial logistic regression)
